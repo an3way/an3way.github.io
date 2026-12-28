@@ -1,0 +1,106 @@
+@font-face{font-family:Fraunces;font-weight:100 900;font-display:swap;src:url(../fonts/fraunces.woff2) format('woff2')}
+@font-face{font-family:'Instrument Sans';font-weight:400 700;font-display:swap;src:url(../fonts/instrument-sans.woff2) format('woff2')}
+@font-face{font-family:'Geist Mono';font-weight:100 900;font-display:swap;src:url(../fonts/geist-mono.woff2) format('woff2')}
+
+:root{
+  --bg:#0a0a0b;
+  --ink:#f2f1ee;
+  --soft:#a9a8a5;
+  --line:rgba(255,255,255,.14);
+  --ease:cubic-bezier(.16,.8,.28,1);
+  --edge:min(1200px,100% - 64px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 'Instrument Sans',-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,p,dl,dd,pre{margin:0}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:400;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(34px,4vw,52px);line-height:1.06}
+a{color:inherit;text-underline-offset:.3em;text-decoration-color:rgba(255,255,255,.4)}
+a:hover{text-decoration-color:currentColor}
+button,input{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer}
+:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:16px;top:16px;z-index:9;padding:12px 18px;background:#fff;color:#000}
+
+/* Soft daylight and slow petals behind the glass, so there is something to see through it. */
+body::before{content:'';position:fixed;inset:0;z-index:-2;background:radial-gradient(50vw 44vw at 14% 4%,rgba(214,219,232,.17),transparent 70%),radial-gradient(44vw 40vw at 92% 78%,rgba(214,219,232,.11),transparent 70%)}
+#field{position:fixed;inset:0;z-index:-1;width:100%;height:100%}
+
+.glass{position:relative;border-radius:30px;background:linear-gradient(155deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 42%,rgba(255,255,255,.06));-webkit-backdrop-filter:blur(26px) saturate(150%);backdrop-filter:blur(26px) saturate(150%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.3),0 30px 70px rgba(0,0,0,.34)}
+
+header{position:sticky;top:16px;z-index:5;display:flex;justify-content:center;padding-inline:16px}
+nav{display:flex;align-items:center;gap:clamp(16px,2.6vw,32px);padding:0 26px;border-radius:28px!important}
+nav a{display:inline-flex;align-items:center;min-height:52px;font-size:16px;text-decoration:none}
+nav a:not(.brand){color:#d4d3d0}
+nav a:hover{color:#fff}
+.brand{margin-right:clamp(6px,5vw,90px);font-family:Fraunces,serif;font-size:21px}
+
+main>section{width:var(--edge);margin-inline:auto}
+.hero{padding-block:clamp(84px,12vw,160px) clamp(56px,7vw,92px);text-align:center}
+h1{max-width:13.5em;margin-inline:auto;font-size:clamp(42px,6.300vw,86px);line-height:1.02}
+.hero p{max-width:33em;margin:28px auto 0;color:#cfcecb;font-size:clamp(18px,1.5vw,21px)}
+.actions{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 30px;margin-top:36px}
+.actions a{display:inline-flex;align-items:center;min-height:52px}
+.button{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:26px;background:#f5f5f3;color:#0a0a0b;font-weight:600;text-decoration:none;transition:transform .25s var(--ease),background .25s}
+.button:hover{background:#fff;transform:scale(1.025)}
+.button:active{transform:scale(.98)}
+
+.frame{padding:12px}
+.frame video{display:block;width:100%;height:auto;border-radius:19px;background:#07080d;cursor:pointer}
+#film-button{display:block;min-height:44px;margin:8px 12px 0 auto;padding:0;color:var(--soft)}
+#film-button:hover{color:#fff}
+.columns{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 64px;margin-top:28px}
+.text{display:grid;gap:1em;align-content:start;color:#cfcecb}
+.lead{color:var(--ink);font-size:clamp(19px,1.6vw,22px);line-height:1.5}
+.links{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:12px}
+.links a{display:inline-flex;align-items:center;min-height:44px}
+
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:22px;margin-top:clamp(90px,11vw,150px)}
+.grid article{padding:clamp(26px,3.2vw,44px)}
+.grid article>p:not(.links){margin-top:16px;max-width:36em;color:#cfcecb}
+.grid h2{font-size:clamp(30px,3vw,40px)}
+.breach{grid-column:span 7}
+.exif{grid-column:span 5;display:flex;flex-direction:column}
+.exif .links{margin-top:auto;padding-top:18px}
+.game{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 64px}
+.breach label{display:block;margin-top:30px;font-weight:600}
+.breach input{width:100%;min-height:54px;margin-top:10px;padding:0 20px;border:1px solid var(--line);border-radius:16px;background:rgba(0,0,0,.34);font-size:19px}
+.grid #code{max-width:none;margin-top:24px;font:500 clamp(25px,2.950vw,36px)/1.22 'Geist Mono',monospace;letter-spacing:.01em;word-break:break-all;color:rgba(255,255,255,.27)}
+#code b{color:#fff;font-weight:600}
+.switch{display:flex;gap:4px;margin-top:28px;padding:4px;border-radius:18px;background:rgba(0,0,0,.34)}
+.switch button{flex:1;min-height:44px;border-radius:14px;color:#cfcecb;transition:background .25s}
+.switch [aria-pressed=true]{background:rgba(255,255,255,.17);color:#fff;font-weight:600}
+pre{min-height:8.200em;margin-top:18px;font:400 15px/1.7 'Geist Mono',monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+
+.about{padding-block:clamp(100px,12vw,170px)}
+dl{margin-top:clamp(30px,4vw,54px)}
+dl div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:2px 64px;padding-block:15px}
+dt{font-weight:600}
+dd{color:#cfcecb}
+
+.hello{padding:clamp(48px,7vw,96px) 26px;text-align:center}
+.hello h2{font-size:clamp(44px,6vw,80px)}
+.hello p{margin:16px auto 30px;max-width:30em;color:#cfcecb}
+footer{display:flex;gap:28px;align-items:center;width:var(--edge);margin:44px auto 26px;color:var(--soft);font-size:15px}
+footer span{margin-right:auto}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+
+/* Cards rise a little when they come into view. Without JavaScript they are simply there. */
+.moves .rise{opacity:0;transform:translateY(28px)}
+.moves .rise.seen{opacity:1;transform:none;transition:opacity .9s var(--ease),transform .9s var(--ease)}
+
+@media (max-width:860px){
+  :root{--edge:calc(100% - 32px)}
+  .columns,.game,dl div{grid-template-columns:minmax(0,1fr)}
+  .breach,.exif{grid-column:1/-1}
+  .glass{border-radius:26px}
+  .frame{padding:7px}
+  .frame video{border-radius:20px}
+  nav{width:100%;justify-content:space-between;padding:0 20px}
+  .brand{margin-right:0}
+  nav a{font-size:15px}
+  .grid #code{font-size:clamp(23px,7.400vw,36px)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}

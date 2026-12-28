@@ -1,43 +1,13 @@
-# an3way / The Archive
+# an3way.github.io
 
-Personal site and running record of work in design, cybersecurity, and software. Live at [an3way.github.io](https://an3way.github.io).
+My personal site: **[an3way.github.io](https://an3way.github.io)**. It shows my projects in cyber security and software.
 
-## About
+- **Plaintext** is shown as a short film of the real site.
+- **Breach Checker** can be tried on the page. The browser makes the SHA-1 code of an invented password and marks the five characters that the tool would send. The page itself sends nothing.
+- **EXIF Scrubber** shows real output for a test photo.
 
-Four rooms, one exhibit. The site is built around a simple idea: showcase work the way a small museum would, each project or area held under glass rather than dropped into a generic project grid.
+Plain HTML, CSS and JavaScript, without a framework or a build step. Fonts are part of the project, and a Content Security Policy blocks everything that comes from other sites. The film stops for people who prefer reduced motion.
 
-- **Design Lab**: interface and visual design work
-- **Security Vault**: offensive security, privacy engineering, systems thinking
-- **AI Studio**: local and hosted model experiments
-- **Build Archive**: software projects and prototypes
+To run it on your computer, use `python -m http.server` and open http://localhost:8000.
 
-Selected work is currently [Breach Checker](https://github.com/an3way/breachchecker), a k-anonymity password-breach lookup tool. That section pulls live stars, language, and last-updated data from the GitHub API on page load.
-
-## Stack
-
-No frameworks, no build step. Three files:
-
-```
-index.html   structure
-style.css    design system (custom properties for color, type, motion)
-script.js    scroll reveals, nav, ambient canvas, live repo stats
-```
-
-## Running locally
-
-```bash
-git clone https://github.com/an3way/an3way.github.io.git
-cd an3way.github.io
-python -m http.server 8000
-```
-
-Then open `http://localhost:8000`. A local server (rather than opening `index.html` directly) is needed so the live GitHub stats fetch isn't blocked by the browser's file:// CORS restrictions.
-
-## Notes
-
-- Respects `prefers-reduced-motion` throughout: reveals, petals, and cursor glow all degrade to static states.
-- Fully usable without hover: pointer-tilt and spotlight effects on the exhibit cards are enhancement only, not a requirement to read or navigate.
-
-## License
-
-No license granted. Feel free to use this as a reference for your own build, but please don't republish it as your own work.
+The fonts (Fraunces, Instrument Sans, Geist Mono) use the SIL Open Font License. Their texts are in `fonts/`.
